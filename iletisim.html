@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mavi Dalga Kahve Evi | İletişim</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/logo.png?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Mavi Dalga Kahve Evi" class="site-logo">
+            <div class="logo-yazi">
+                <span class="marka-ust">Mavi Dalga</span>
+                <span class="marka-alt">KAHVE EVİ</span>
+            </div>
+        </a>
+
+        <nav class="nav-menu" id="anaNavMenu">
+             <a href="index.html">Ana Sayfa</a>
+             <a href="hakkimizda.html">Hikayemiz</a>
+             <a href="menu.html">Menü</a>
+             <a href="iletisim.html" class="aktif">İletişim</a>
+        </nav>
+             
+        <div class="header-sag-aksiyon">
+            <button type="button" class="nav-tema-tetikleyici" id="temaDegistirBtn" onclick="temaDegistir()" title="Karanlık / Aydınlık Tema">🌙</button>
+            <button class="nav-arama-tetikleyici" id="aramaAcBtn" aria-label="Arama Yap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+            <button type="button" class="btn-rezervasyon" onclick="rezervasyonModalAc()">Masa Ayırt</button>
+            <button class="nav-sepet-tetikleyici" id="sepetAcBtn" aria-label="Sepeti Aç">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                <span class="sepet-sayac" id="sepetSayac">0</span>
+            </button>
+            <div class="uye-alani" id="uyeAlani">
+                <button class="giris-btn" onclick="uyelikModalAc()">Giriş / Üye Ol</button>
+            </div>
+            <button type="button" class="mobil-menu-btn" onclick="mobilMenuToggle()" aria-label="Menü">☰</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="sayfa-ust-banner banner-iletisim">
+            <span class="hero-rozet">BİZE ULAŞIN</span>
+            <h1>İletişim & Konum Bilgileri</h1>
+            <p>Sorularınız, etkinlik talepleriniz veya toplu rezervasyonlarınız için bizimle iletişime geçebilirsiniz.</p>
+        </section>
+
+        <section class="iletisim-sayfa-bolumu">
+            <div class="iletisim-grid">
+                <div class="iletisim-kart">
+                    <h3>Mavi Dalga Kadıköy Şubesi</h3>
+                    <p>Deniz kıyısında, ferah çalışma alanları ve nitelikli kahve barımızla haftanın 7 günü hizmetinizdeyiz.</p>
+                    <ul class="iletisim-detay-listesi">
+                        <li><strong>📍 Adres:</strong> Kadıköy Rıhtım Cd. No:42, 34710 İstanbul</li>
+                        <li><strong>📞 Telefon:</strong> 0 (216) 555 01 23</li>
+                        <li><strong>✉️ E-posta:</strong> merhaba@mavidalgakahve.com</li>
+                        <li><strong>🕒 Hafta İçi:</strong> 08:00 – 23:00</li>
+                        <li><strong>🕒 Hafta Sonu:</strong> 09:00 – 00:00</li>
+                    </ul>
+                    <button type="button" class="rez-onay-btn" onclick="rezervasyonModalAc()">Hemen Masa Ayırt</button>
+                </div>
+
+                <div class="iletisim-kart">
+                    <h3>Bize Mesaj Gönderin</h3>
+                    <form onsubmit="iletisimMesajGonder(event)">
+                        <div class="iletisim-form-grup">
+                            <label for="iletisimAd">Ad Soyad</label>
+                            <input type="text" id="iletisimAd" required placeholder="Adınız Soyadınız">
+                        </div>
+                        <div class="iletisim-form-grup">
+                            <label for="iletisimEmail">E-posta Adresiniz</label>
+                            <input type="email" id="iletisimEmail" required placeholder="ornek@mail.com">
+                        </div>
+                        <div class="iletisim-form-grup">
+                            <label for="iletisimMesaj">Mesajınız</label>
+                            <textarea id="iletisimMesaj" rows="4" required placeholder="Öneri, görüş veya rezervasyon notunuz..."></textarea>
+                        </div>
+                        <p id="iletisimFormDurum" style="font-size: 0.85rem; font-weight: 600; margin-bottom: 10px;"></p>
+                        <button type="submit" class="checkout-onay-btn" style="width: 100%;">Mesajı Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- YAN ARAMA PANELİ -->
+    <div class="yan-arama-overlay" id="yanAramaOverlay"></div>
+    <aside class="yan-arama-paneli" id="yanAramaPaneli">
+        <div class="yan-arama-ust">
+            <span class="arama-panel-baslik">Lezzet Arayın</span>
+            <button class="arama-panel-kapat" id="aramaKapatBtn" aria-label="Kapat">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="yan-arama-girdi-kutusu">
+            <svg class="input-arama-ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="yanAramaInput" placeholder="Kahve, tatlı veya çekirdek ara..." autocomplete="off">
+        </div>
+        <div class="arama-oneriler-kutusu" id="aramaOnerilerKutusu">
+            <div class="oneri-bolum">
+                <h4>POPÜLER ARAMALAR</h4>
+                <div class="etiket-bulutu">
+                    <button type="button" class="oneri-etiket">Cold Brew</button>
+                    <button type="button" class="oneri-etiket">Flat White</button>
+                    <button type="button" class="oneri-etiket">Kruvasan</button>
+                    <button type="button" class="oneri-etiket">Karamel Latte</button>
+                    <button type="button" class="oneri-etiket">San Sebastian</button>
+                </div>
+            </div>
+        </div>
+        <div class="canli-arama-sonuclari" id="canliAramaSonuclari" style="display: none;"></div>
+    </aside>
+
+    <!-- SEPET PANELİ -->
+    <div class="sepet-overlay" id="sepetOverlay"></div>
+    <aside class="sepet-paneli" id="sepetPaneli">
+        <div class="sepet-ust">
+            <div class="sepet-baslik-grup">
+                <h3>Sipariş Sepetim</h3>
+                <span class="sepet-urun-adet-etiket" id="sepetOzetSayi">0 Ürün</span>
+            </div>
+            <button class="sepet-kapat" id="sepetKapatBtn" aria-label="Kapat">&times;</button>
+        </div>
+        <div class="sepet-icerik-alani" id="sepetIcerikAlani">
+            <div class="sepet-bos-mesaj" id="sepetBosMesaj">
+                <span>🛒</span>
+                <p>Sepetiniz henüz boş.</p>
+                <small>Menüden dilediğiniz lezzeti ekleyebilirsiniz.</small>
+            </div>
+            <div class="sepet-urun-listesi" id="sepetUrunListesi"></div>
+        </div>
+        <div class="sepet-alt" id="sepetAltAlani" style="display: none;">
+            <div class="sepet-fiyat-satir">
+                <span>Toplam Tutar</span>
+                <strong id="sepetToplamTutar">0 ₺</strong>
+            </div>
+            <button class="sepet-siparis-tamamla-btn" id="sepetSiparisiTamamlaBtn">Siparişi Tamamla</button>
+        </div>
+    </aside>
+
+    <!-- CHECKOUT MODALI -->
+    <div class="checkout-modal-overlay" id="checkoutModalOverlay">
+        <div class="checkout-modal-kutu">
+            <div class="checkout-modal-ust">
+                <h3>Siparişinizi Tamamlayın</h3>
+                <button class="checkout-kapat-btn" id="checkoutKapatBtn" aria-label="Kapat">&times;</button>
+            </div>
+            <form id="checkoutForm" class="checkout-form" onsubmit="event.preventDefault();">
+                <div class="form-alan-grup"><label for="musteriAd">Ad Soyad</label><input type="text" id="musteriAd" placeholder="Örn: Ahmet Yılmaz" required></div>
+                <div class="form-alan-grup"><label for="musteriTel">Telefon Numarası</label><input type="tel" id="musteriTel" placeholder="05XX XXX XX XX" maxlength="14" required></div>
+                <div class="form-alan-grup"><label for="musteriAdres">Teslimat Adresi</label><textarea id="musteriAdres" rows="3" placeholder="Sokak, Mahalle, Bina ve Kapı No..." required></textarea></div>
+                <div class="form-alan-grup">
+                    <label>Ödeme Tercihi</label>
+                    <div class="odeme-secenekleri">
+                        <label class="odeme-kart"><input type="radio" name="odemeTipi" value="Kapıda Nakit / Kart" checked onchange="odemeKontrol()"><span>Kapıda Ödeme (Nakit / POS)</span></label>
+                        <label class="odeme-kart"><input type="radio" name="odemeTipi" id="onlineKartRadio" value="Online Kredi Kartı" onchange="odemeKontrol()"><span>Online Kredi Kartı</span></label>
+                    </div>
+                    <div id="krediKartiAlani" class="kart-bilgileri-kutu">
+                        <div class="kart-satir"><label for="kartIsim">Kart Üzerindeki İsim</label><input type="text" id="kartIsim" placeholder="Ad Soyad"></div>
+                        <div class="kart-satir"><label for="kartNo">Kart Numarası</label><input type="text" id="kartNo" maxlength="19" placeholder="0000 0000 0000 0000"></div>
+                        <div class="kart-ikili-satir">
+                            <div class="kart-satir"><label for="sonKullanma">Son Kullanma Tarihi</label><input type="text" id="sonKullanma" maxlength="5" placeholder="AA/YY"></div>
+                            <div class="kart-satir"><label for="cvv">CVV</label><input type="text" id="cvv" maxlength="3" placeholder="123"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kupon-kullanim-kutu">
+                    <label for="kuponInput">Promosyon / İndirim Kodu</label>
+                    <div class="kupon-satir"><input type="text" id="kuponInput" placeholder="Örn: DALGA10, HOSGELDIN20, KAHVE50"><button type="button" class="kupon-uygula-btn" onclick="kuponUygula()">Uygula</button></div>
+                    <small id="kuponMesajText" class="kupon-mesaj"></small>
+                </div>
+                <div id="sadakatKullanimAlani" class="sadakat-kullanim-kutu" style="display: none;">
+                    <div id="hediyeKahveSecenek" style="display: none; margin-bottom: 8px;"><label class="sadakat-checkbox"><input type="checkbox" id="bedavaKahveKullanCheck" onchange="checkoutToplamHesapla()"><span>🎉 <strong>6. Kahve Hediyeni Kullan!</strong> (-85 ₺ indirim)</span></label></div>
+                    <div id="puanKullanSecenek" style="display: none;"><label class="sadakat-checkbox"><input type="checkbox" id="puanKullanCheck" onchange="checkoutToplamHesapla()"><span id="puanKullanLabel">Çekirdek Puanlarını Kullan</span></label></div>
+                </div>
+                <div id="abonelikIndirimBilgiSatir" class="abonelik-indirim-satir" style="display: none;"></div>
+                <div class="checkout-ozet-satir"><span>Ödenecek Tutar:</span><strong id="checkoutToplamGosterim">0 ₺</strong></div>
+                <button type="submit" class="checkout-onay-btn" id="siparisSonlandirBtn">Siparişi Ver</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SİPARİŞ ONAY MODALI -->
+    <div class="siparis-onay-overlay" id="siparisOnayOverlay">
+        <div class="siparis-onay-kutu">
+            <div class="onay-ikon">✓</div>
+            <h3>Siparişiniz Alındı!</h3>
+            <p>Lezzetleriniz usta baristalarımız tarafından özenle hazırlanmaya başlandı.</p>
+            <div class="onay-bilgi-karti">
+                <div class="onay-satir"><span>Müşteri:</span><strong id="onayMusteriAd">-</strong></div>
+                <div class="onay-satir"><span>Ödeme Yöntemi:</span><strong id="onayOdeme">-</strong></div>
+                <div class="onay-satir"><span>Toplam Tutar:</span><strong id="onayTutar">-</strong></div>
+            </div>
+            <button type="button" class="onay-kapat-btn" id="siparisBasariKapatBtn">Harika, Anladım</button>
+        </div>
+    </div>
+
+    <!-- MASA REZERVASYON MODALI -->
+    <div id="rezervasyonModal" class="rezervasyon-modal-arka" style="display: none;">
+        <div class="rezervasyon-modal-kutu">
+            <button type="button" class="rezervasyon-modal-kapat" onclick="rezervasyonModalKapat()">✕</button>
+            <div class="rezervasyon-rozet">DENİZ KENARI KEYFİ</div>
+            <h3>Masa Rezervasyonu</h3>
+            <p class="rezervasyon-alt-metin">Mavi Dalga atmosferinde yerinizi şimdiden ayırtın.</p>
+            <form id="rezervasyonForm" onsubmit="rezervasyonKaydet(event)">
+                <div class="rez-form-grup"><label for="rezAdSoyad">Ad Soyad</label><input type="text" id="rezAdSoyad" required placeholder="Örn: Ahmet Yılmaz"></div>
+                <div class="rez-form-ikili">
+                    <div class="rez-form-grup"><label for="rezTarih">Tarih</label><input type="date" id="rezTarih" required></div>
+                    <div class="rez-form-grup"><label for="rezSaat">Saat</label><select id="rezSaat" required><option value="09:30">09:30</option><option value="12:00">12:00</option><option value="15:00" selected>15:00</option><option value="18:30">18:30</option><option value="20:30">20:30</option></select></div>
+                </div>
+                <div class="rez-form-ikili">
+                    <div class="rez-form-grup"><label for="rezKisi">Kişi Sayısı</label><select id="rezKisi" required><option value="1 Kişi">1 Kişi</option><option value="2 Kişi" selected>2 Kişi</option><option value="3-4 Kişi">3-4 Kişi</option><option value="5+ Kişi">5+ Kişi</option></select></div>
+                    <div class="rez-form-grup"><label for="rezKonum">Masa Konumu</label><select id="rezKonum" required><option value="Deniz Kenarı Teras">🌊 Deniz Kenarı Teras</option><option value="İç Mekan (Klasik)">☕ İç Mekan (Klasik)</option><option value="Sessiz Çalışma Alanı">💻 Sessiz Çalışma Alanı</option></select></div>
+                </div>
+                <div class="rez-form-grup"><label for="rezTelefon">Telefon Numarası</label><input type="tel" id="rezTelefon" required maxlength="14" placeholder="05XX XXX XX XX"></div>
+                <p id="rezHataMesaj" style="color:#dc2626; font-size:0.82rem; font-weight:600; margin-bottom:8px;"></p>
+                <button type="submit" class="rez-onay-btn">Rezervasyonu Onayla</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ÜYELİK & PROFİL MODALI -->
+    <div class="club-modal-arkaplan" id="clubModal">
+        <div class="club-modal-kutu">
+            <button class="modal-kapat" onclick="uyelikModalKapat()">&times;</button>
+            <div id="authFormAlani">
+                <div class="club-rozet">MAVİ DALGA CLUB</div>
+                <h2 id="authBaslik">Hoş Geldiniz</h2>
+                <p class="club-aciklama">Her siparişte <strong>%10 Çekirdek Puan</strong> kazan, 5 kahvede 1 kahve hediye!</p>
+                <div class="club-sekmeler">
+                    <button type="button" class="sekme-btn aktif" id="girisSekme" onclick="sekmeDegistir('giris')">Giriş Yap</button>
+                    <button type="button" class="sekme-btn" id="kayitSekme" onclick="sekmeDegistir('kayit')">Üye Ol</button>
+                </div>
+                <form id="clubForm" onsubmit="uyelikIslem(event)">
+                    <div class="kart-satir" id="adSoyadGrubu"><label for="uyeAdSoyad">Ad Soyad</label><input type="text" id="uyeAdSoyad" required placeholder="Örn: Ahmet Yılmaz"></div>
+                    <div class="kart-satir"><label for="uyeEposta">E-posta</label><input type="email" id="uyeEposta" required placeholder="ornek@mail.com"></div>
+                    <div class="kart-satir">
+                        <label for="uyeSifre">Şifre</label>
+                        <div class="sifre-kapsayici">
+                            <input type="password" id="uyeSifre" required placeholder="••••••••">
+                            <button type="button" class="sifre-goz-btn" onclick="sifreGosterGizle()">
+                                <svg id="gozAcikIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg id="gozKapaliIcon" style="display: none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="sifreGuvenlikAlani" style="display: none; margin-top: 8px;">
+                        <div class="guvenlik-bar-kapsayici"><div id="guvenlikBar" class="guvenlik-bar"></div></div>
+                        <div class="guvenlik-durum-satir"><span id="guvenlikDurumText">Şifre gücü: Girilmedi</span></div>
+                        <small class="sifre-kurallar-bilgi">- En az 8 karakter, 1 büyük harf, 1 küçük harf, 1 rakam ve 1 sembol içermelidir.</small>
+                    </div>
+                    <div class="auth-gecis-metin" id="authGecisMetin">Hesabın yok mu? <a href="javascript:void(0)" onclick="sekmeDegistir('kayit')">Hemen üye ol</a></div>
+                    <button type="submit" class="club-submit-btn" id="authSubmitBtn">Giriş Yap</button>
+                </form>
+            </div>
+
+            <div id="profilAlani" style="display: none;">
+                <div class="club-rozet">AKTİF ÜYE</div>
+                <h2 id="profilAd">Kullanıcı Adı</h2>
+                <div class="sadakat-ozet-kart">
+                    <div class="puan-kutu"><span class="puan-etiket">Çekirdek Puan</span><strong class="puan-deger" id="profilPuan">0 Puan</strong></div>
+                    <div class="kahve-sayac-kutu"><span class="puan-etiket">6. Kahve Hediyesi</span><div class="damgalar" id="kahveDamgalari"></div><small id="hediyeDurumText">Hediye kahveye 5 kahve kaldı</small></div>
+                </div>
+                <div class="favori-profil-bolum">
+                    <div class="siparis-gecmisi-baslik"><h4>♥ Favori Lezzetlerim</h4><span id="favoriSayisiRozet" class="siparis-sayac-rozet">0 Favori</span></div>
+                    <div id="profilFavoriListesi" class="profil-favori-listesi"><p class="bos-siparis-mesaj">Henüz favori ürün eklemediniz.</p></div>
+                </div>
+                <div class="siparis-gecmisi-bolum">
+                    <div class="siparis-gecmisi-baslik"><h4>Siparişlerim & Canlı Takip</h4><span id="aktifSiparisSayisi" class="siparis-sayac-rozet">0 Sipariş</span></div>
+                    <div id="canliTakipKutu" class="canli-takip-kutu" style="display: none;">
+                        <div class="canli-takip-ust"><span class="canli-nokta"></span><strong id="canliSiparisNo">Sipariş #MD-1001</strong><span id="canliDurumEtiket" class="canli-durum-etiket">Hazırlanıyor</span></div>
+                        <div class="canli-ilerleme-bar"><div id="canliIlerlemeDolgu" class="canli-ilerleme-dolgu" style="width: 33%;"></div></div>
+                        <div class="canli-adimlar"><span id="adim1" class="aktif-adim">☕ Hazırlanıyor</span><span id="adim2">🛵 Kuryede</span><span id="adim3">✅ Teslim Edildi</span></div>
+                    </div>
+                    <div id="siparisListesiKonteyner" class="siparis-listesi-konteyner"><p class="bos-siparis-mesaj">Henüz verilmiş bir siparişiniz bulunmuyor.</p></div>
+                </div>
+                <button class="cikis-btn" onclick="cikisYap()">Çıkış Yap</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-kapsayici">
+            <div class="footer-kolon marka-kolon">
+                <div class="logo"><span class="logo-dalga">🌊</span><div class="logo-metin"><span class="marka-ad">Mavi Dalga</span><span class="marka-alt">Kahve Evi</span></div></div>
+                <p class="footer-aciklama">Deniz esintisiyle demlenen nitelikli çekirdekler, samimi bir atmosfer ve unutulmaz anlar için seni bekliyoruz.</p>
+            </div>
+            <div class="footer-kolon">
+                <h4 class="footer-baslik">Hızlı Menü</h4>
+                <ul class="footer-liste">
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="hakkimizda.html">Hikayemiz</a></li>
+                    <li><a href="menu.html">Menü</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+            </div>
+            <div class="footer-kolon">
+                <h4 class="footer-baslik">Çalışma Saatleri</h4>
+                <ul class="saat-liste">
+                    <li><span>Hafta İçi:</span> 08:00 - 23:00</li>
+                    <li><span>Cumartesi:</span> 09:00 - 00:00</li>
+                    <li><span>Pazar:</span> 09:00 - 22:00</li>
+                </ul>
+                <div class="iletisim-bilgi"><p>📍 Kadıköy Rıhtım Cd. No:42, İstanbul</p><p>📞 0 (216) 555 01 23</p></div>
+            </div>
+            <div class="footer-kolon">
+                <h4 class="footer-baslik">Kahve Kulübü</h4>
+                <p>Yeni kavrumlardan ve özel etkinliklerden ilk sen haberdar ol.</p>
+                <form class="bulten-form" onsubmit="event.preventDefault(); alert('Bülten aboneliğiniz alındı!'); this.reset();">
+                    <input type="email" placeholder="E-posta adresiniz..." required>
+                    <button type="submit">Abone Ol</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-alt-bar"><p>&copy; 2026 Mavi Dalga Kahve Evi. Tüm hakları saklıdır.</p></div>
+    </footer>
+
+    <button id="yukariCikBtn" class="yukari-cik-btn" title="Yukarı Çık">↑ Yukarı Çık</button>
+    <script src="js/script.js"></script>
+</body>
+</html>
