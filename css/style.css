@@ -3647,3 +3647,31 @@ body.dark-mode .sonuc-ogesi-bilgi h5 {
 body.dark-mode .sonuc-ogesi-bilgi span {
   color: #d4a373 !important;
 }
+
+/* Koyu modda Çekirdek Puan kutusu ve içindeki yazılar */
+body.dark-mode div:has(> input[type="checkbox"]):has([id*="puan"], [class*="puan"]),
+body.dark-mode label:has(input[type="checkbox"]):has([id*="puan"], [class*="puan"]) {
+  background-color: #132a24 !important;
+  border: 1px dashed #2ecc71 !important;
+  color: #ffffff !important;
+}
+
+/* Dıştaki açık yeşil kabuğu da koyu temaya çevir */
+body.dark-mode *:has(> label:has([id*="puan"], [class*="puan"])),
+body.dark-mode *:has(> [id*="puan"]),
+body.dark-mode *:has(> [class*="puan"]) {
+  background-color: #132a24 !important;
+  border: 1px dashed #2ecc71 !important;
+  border-radius: 12px !important;
+}
+
+/* İçteki etiketi şeffaf yap ki çift kutu / kalın çerçeve oluşmasın */
+body.dark-mode label:has([id*="puan"], [class*="puan"]),
+body.dark-mode [id*="puan"],
+body.dark-mode [class*="puan"],
+body.dark-mode [id*="puan"] *,
+body.dark-mode [class*="puan"] * {
+  background-color: transparent !important;
+  border: none !important;
+  color: #e8f8f0 !important;
+}
